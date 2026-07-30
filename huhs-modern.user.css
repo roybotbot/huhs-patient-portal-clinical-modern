@@ -1,12 +1,16 @@
 /* ==UserStyle==
 @name           HUHS Portal — Clinical Modern
-@namespace      huhs-portal-clinical-modern
-@version        1.1.0
-@description    Desktop modernization for the Harvard University Health Services patient portal.
-@author         Local user style
+@namespace      https://github.com/roybotbot/huhs-patient-portal-clinical-modern
+@version        1.1.1
+@description    Unofficial modern desktop theme for the HUHS patient portal, with clearer navigation, a polished login page, and accessible Harvard styling.
+@author         roybotbot (https://github.com/roybotbot)
+@homepageURL    https://github.com/roybotbot/huhs-patient-portal-clinical-modern
+@supportURL     https://github.com/roybotbot/huhs-patient-portal-clinical-modern/issues
+@updateURL      https://raw.githubusercontent.com/roybotbot/huhs-patient-portal-clinical-modern/main/huhs-modern.user.css
+@license        MIT
 ==/UserStyle== */
 
-@-moz-document domain("patient.huhs.harvard.edu") {
+@-moz-document url-prefix("https://patient.huhs.harvard.edu/") {
   :root {
     --huhs-crimson: #a51c30;
     --huhs-crimson-dark: #7d1424;

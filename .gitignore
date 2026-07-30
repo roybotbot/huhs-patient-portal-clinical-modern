@@ -1,5 +1,8 @@
-# Public repository allowlist: publish only the userstyle and its README.
+# Public repository allowlist: publish only release files.
 *
 !.gitignore
+!LICENSE
 !README.md
 !huhs-modern.user.css
+!assets/
+!assets/preview.png
