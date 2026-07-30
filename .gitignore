@@ -1,0 +1,5 @@
+# Public repository allowlist: publish only the userstyle and its README.
+*
+!.gitignore
+!README.md
+!huhs-modern.user.css
