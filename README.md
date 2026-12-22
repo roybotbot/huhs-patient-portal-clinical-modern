@@ -55,7 +55,17 @@ Manual copies do not reliably retain automatic updates. Installing from the dire
 
 ## Updates
 
-Stylus uses the file's `@updateURL` and semantic `@version` metadata to check for releases. Review the portal after every update. If an update causes uncertainty, disable the style and verify the page using the default portal appearance.
+Stylus uses the file's `@updateURL` and semantic `@version` metadata to check for releases. When it finds a higher version, it installs it on its next scheduled check.
+
+To update right away:
+
+1. Open the Stylus extension and select **Manage**.
+2. Select **Check all styles for updates**.
+3. Refresh the portal.
+
+If you edited the style inside Stylus, it counts as customized and Stylus does not overwrite it automatically. Confirm the update when Stylus asks, or put your changes in a companion style (see below) so updates keep working.
+
+Review the portal after every update. If an update causes uncertainty, disable the style and verify the page using the default portal appearance.
 
 ## Disable the style
 
