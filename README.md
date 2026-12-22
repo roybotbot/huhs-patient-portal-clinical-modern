@@ -93,6 +93,23 @@ The stylesheet only changes presentation in your browser. It does not submit for
 
 ## Changelog
 
+### 1.2.0
+
+- Fixed most styles not applying after the portal renamed its main content container from `#mainbody` to `#oc-mainbody`, including the login page layout
+- Fixed the home page welcome card, which stopped matching after a portal markup change
+- Narrowed the sidebar and gave the content area matching gutters on both sides, with a maximum width on large screens
+- Limited running text to a readable line length
+- Made page titles the same size on every page and evened out the oversized welcome and appointment text
+- Restyled the portal's red-outlined notices as tinted callouts
+- Hid empty boxes on the message compose, Referrals, Consent Forms, and Letters pages
+- Made the inbox header row span the full table width
+- Switched remaining blue tabs, links, and pagination to crimson
+- Used sentence-case table headers with more cell padding
+- Enlarged checkboxes and radio buttons
+- Let long text wrap in the Referrals table so it fits at 1024 pixels
+- Kept the footer's Site Map and Language links on one line
+- Added spacing between icons and text on the login buttons
+
 ### 1.1.1
 
 - Added canonical homepage, support, update, author, and license metadata

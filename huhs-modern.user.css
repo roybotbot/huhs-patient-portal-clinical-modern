@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           HUHS Portal — Clinical Modern
 @namespace      https://github.com/roybotbot/huhs-patient-portal-clinical-modern
-@version        1.1.1
+@version        1.2.0
 @description    Unofficial modern desktop theme for the HUHS patient portal, with clearer navigation, a polished login page, and accessible Harvard styling.
 @author         roybotbot (https://github.com/roybotbot)
 @homepageURL    https://github.com/roybotbot/huhs-patient-portal-clinical-modern
@@ -16,6 +16,10 @@
     --huhs-crimson-dark: #7d1424;
     --huhs-sidebar: #17212b;
     --huhs-sidebar-gutter: 20px;
+    --huhs-sidebar-w: 264px;
+    --huhs-gutter: clamp(32px, 3.5vw, 56px);
+    --huhs-content-max: 1120px;
+    --huhs-measure: 75ch;
     --huhs-canvas: #f4f6f8;
     --huhs-surface: #ffffff;
     --huhs-text: #17212b;
@@ -70,7 +74,7 @@
       object-fit: contain;
     }
 
-    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #mainbody {
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) :is(#mainbody, #oc-mainbody) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 340px;
       align-items: start;
@@ -84,13 +88,13 @@
       background: transparent;
     }
 
-    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #mainbody > h1 {
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) :is(#mainbody, #oc-mainbody) > h1 {
       grid-column: 1 / -1;
       height: 0;
       margin: 0;
     }
 
-    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #mainbody > h1 + div {
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) :is(#mainbody, #oc-mainbody) > h1 + div {
       grid-column: 1;
       grid-row: 2;
       min-width: 0;
@@ -101,7 +105,7 @@
       box-shadow: var(--huhs-shadow);
     }
 
-    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #mainbody > h1 + div > h1 {
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) :is(#mainbody, #oc-mainbody) > h1 + div > h1 {
       margin-bottom: 20px;
       color: var(--huhs-text);
       font-size: 2.1rem;
@@ -109,18 +113,18 @@
       letter-spacing: -0.025em;
     }
 
-    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #mainbody > h1 + div p {
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) :is(#mainbody, #oc-mainbody) > h1 + div p {
       margin-bottom: 16px;
       line-height: 1.55;
     }
 
-    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #mainbody > h1 + div a {
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) :is(#mainbody, #oc-mainbody) > h1 + div a {
       color: #8e172a;
       text-decoration-thickness: 1px;
       text-underline-offset: 2px;
     }
 
-    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #mainbody > h1 + div > p:last-child {
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) :is(#mainbody, #oc-mainbody) > h1 + div > p:last-child {
       margin: 22px 0 0;
       padding: 16px 18px;
       color: #4b3a16;
@@ -130,7 +134,7 @@
       border-radius: 8px;
     }
 
-    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #mainbody > font:has(#container) {
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) :is(#mainbody, #oc-mainbody) > font:has(#container) {
       display: block;
       grid-column: 2;
       grid-row: 2;
@@ -188,6 +192,22 @@
     body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #container > a[href="/LoginDualAuth/NonStudent"]:hover {
       background-color: #eef1f3 !important;
       border-color: #7f8d99 !important;
+    }
+
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #container > a .fa {
+      margin-right: 8px;
+    }
+
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) :is(#mainbody, #oc-mainbody) :is(p, div)[style*="border"] {
+      padding: 16px 20px !important;
+      background: #fff6f7;
+      border: 1px solid #ebc9cf !important;
+      border-left: 4px solid var(--huhs-crimson) !important;
+      border-radius: 8px;
+    }
+
+    body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #footer a {
+      color: #8e172a;
     }
 
     body.noauth:has(#container > a[href="/LoginDualAuth/Student"]) #container > a:focus-visible {
@@ -274,7 +294,8 @@
       min-height: calc(100vh - 60px);
       max-height: calc(100vh - 60px);
       overflow-y: auto;
-      padding: 14px 10px 24px;
+      width: var(--huhs-sidebar-w) !important;
+      padding: 20px 12px 24px;
       color: #d8dfe5;
       background-color: var(--huhs-sidebar) !important;
       border-right: 0;
@@ -284,8 +305,9 @@
 
     body.auth #sidebar .nav-link {
       margin: 2px 0;
-      padding: 9px 11px;
+      padding: 9px 12px;
       color: #d8dfe5;
+      font-size: 0.9375rem;
       border-radius: 7px;
       line-height: 1.25;
       transition: color 150ms ease, background-color 150ms ease;
@@ -309,31 +331,44 @@
       border-color: rgb(255 255 255 / 16%);
     }
 
-    body.auth #sidebar + #mainbody {
-      padding-left: calc(350px + var(--huhs-sidebar-gutter) + 12px) !important;
+    body.auth #sidebar + :is(#mainbody, #oc-mainbody) {
+      padding-left: calc(var(--huhs-sidebar-w) + var(--huhs-gutter)) !important;
+      padding-right: var(--huhs-gutter) !important;
     }
 
-    body.auth #mainbody {
+    body.auth :is(#mainbody, #oc-mainbody) {
       min-width: 0;
       min-height: calc(100vh - 60px);
-      padding: 30px clamp(28px, 4vw, 64px) 48px;
+      padding: 36px var(--huhs-gutter) 56px;
       background: var(--huhs-canvas);
+      line-height: 1.55;
     }
 
-    body.auth #mainbody > h1 {
-      margin-bottom: 8px;
+    /* One content column: wide enough for tables, bounded on large screens */
+    body.auth :is(#mainbody, #oc-mainbody) > * {
+      max-width: var(--huhs-content-max);
+    }
+
+    /* Keep running text to a readable line length */
+    body.auth :is(#mainbody, #oc-mainbody) :is(p, ul, ol):not(.nav):not(.pagination):not(.dropdown-menu) {
+      max-width: var(--huhs-measure);
+    }
+
+    body.auth :is(#mainbody, #oc-mainbody) h1:not(.card h1) {
+      margin-bottom: 20px;
       color: var(--huhs-text);
-      font-size: clamp(1.8rem, 2.2vw, 2.35rem);
+      font-size: 2rem;
+      font-weight: 700;
       line-height: 1.15;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
 
     body.auth footer.footer {
       position: relative;
       bottom: auto;
       z-index: auto;
-      width: calc(100% - 350px - var(--huhs-sidebar-gutter));
-      margin-left: calc(350px + var(--huhs-sidebar-gutter));
+      width: calc(100% - var(--huhs-sidebar-w));
+      margin-left: var(--huhs-sidebar-w);
       height: auto;
       min-height: 0;
       color: var(--huhs-muted);
@@ -357,13 +392,24 @@
       flex: 0 0 100%;
       width: 100%;
       max-width: 100%;
+      max-width: calc(var(--huhs-content-max) + 2 * var(--huhs-gutter));
       margin-left: 0;
-      padding: 14px clamp(20px, 3vw, 44px);
+      padding: 24px var(--huhs-gutter) !important;
       color: var(--huhs-muted);
       background: transparent;
       border: 0;
-      font-size: 0.75rem;
-      line-height: 1.4;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    body.auth #footer > .d-flex {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    body.auth #footer a {
+      color: #8e172a;
+      text-underline-offset: 2px;
     }
 
     body.auth #footer > p {
@@ -391,22 +437,22 @@
     }
 
     /* Typography and links */
-    body.auth #mainbody :is(h2, h3, h4, h5, h6) {
+    body.auth :is(#mainbody, #oc-mainbody) :is(h2, h3, h4, h5, h6) {
       color: var(--huhs-text);
       line-height: 1.25;
     }
 
-    body.auth #mainbody :is(h2, h3) {
+    body.auth :is(#mainbody, #oc-mainbody) :is(h2, h3) {
       letter-spacing: -0.015em;
     }
 
-    body.auth #mainbody a:not(.btn):not(.nav-link) {
+    body.auth :is(#mainbody, #oc-mainbody) a:not(.btn):not(.nav-link) {
       color: #8e172a;
       text-decoration-thickness: 1px;
       text-underline-offset: 2px;
     }
 
-    body.auth #mainbody a:not(.btn):not(.nav-link):hover {
+    body.auth :is(#mainbody, #oc-mainbody) a:not(.btn):not(.nav-link):hover {
       color: var(--huhs-crimson-dark);
       text-decoration-thickness: 2px;
     }
@@ -421,7 +467,7 @@
       font-weight: 700;
     }
 
-    body.auth #mainbody :is(ul, ol):not(.nav):not(.pagination) {
+    body.auth :is(#mainbody, #oc-mainbody) :is(ul, ol):not(.nav):not(.pagination) {
       padding-inline-start: 2.75rem;
     }
 
@@ -492,18 +538,18 @@
     }
 
     body.auth .table thead th {
-      padding: 11px 12px;
+      padding: 12px 16px;
       color: #46525d;
       background: #eef2f5;
       border-bottom: 1px solid #cfd7de;
-      font-size: 0.78rem;
-      letter-spacing: 0.035em;
-      text-transform: uppercase;
+      font-size: 0.8125rem;
+      font-weight: 650;
+      letter-spacing: 0;
       vertical-align: middle;
     }
 
     body.auth .table td {
-      padding: 11px 12px;
+      padding: 12px 16px;
       border-color: #e7ebee;
       vertical-align: middle;
     }
@@ -521,6 +567,12 @@
       width: 100%;
       overflow-x: auto;
       border-radius: var(--huhs-radius);
+    }
+
+    /* The inbox puts .table-responsive on the table itself, which stops rows
+       from spanning the full width; a wrapper div is the intended usage. */
+    body.auth table.table.table-responsive {
+      display: table;
     }
 
     /* Tabs */
@@ -543,9 +595,9 @@
     }
 
     body.auth .nav-tabs .nav-link.active {
-      color: var(--huhs-crimson);
-      background: transparent;
-      border-color: transparent transparent var(--huhs-crimson);
+      color: var(--huhs-crimson) !important;
+      background: transparent !important;
+      border-color: transparent transparent var(--huhs-crimson) !important;
       border-bottom-width: 3px;
       font-weight: 700;
     }
@@ -581,6 +633,20 @@
       font-weight: 650;
     }
 
+    body.auth :is(input[type="checkbox"], input[type="radio"]) {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      margin-right: 6px;
+      vertical-align: -0.2em;
+      accent-color: var(--huhs-crimson);
+      cursor: pointer;
+    }
+
+    body.auth .btn:not(.btn-sm) {
+      min-height: 40px;
+      padding: 8px 16px;
+    }
+
     /* Cards, alerts, validation, and modals */
     body.auth .card {
       background: var(--huhs-surface);
@@ -590,10 +656,54 @@
     }
 
     body.auth .card-header {
+      padding: 14px 20px;
       color: var(--huhs-text);
       background: #eef2f5;
       border-bottom-color: var(--huhs-border);
       font-weight: 700;
+    }
+
+    body.auth .card-body {
+      padding: 20px;
+    }
+
+    /* Portal notices drawn with inline borders, e.g. "PLEASE READ" boxes */
+    body.auth :is(#mainbody, #oc-mainbody) :is(p, div)[style*="border"] {
+      max-width: var(--huhs-measure);
+      padding: 16px 20px !important;
+      color: var(--huhs-text);
+      background: #fff6f7;
+      border: 1px solid #ebc9cf !important;
+      border-left: 4px solid var(--huhs-crimson) !important;
+      border-radius: 8px;
+      line-height: 1.55;
+    }
+
+    body.auth :is(#mainbody, #oc-mainbody) :is(p, div)[style*="border"] font {
+      font-size: inherit;
+    }
+
+    /* Legacy <font size="4-6"> wrappers around portal copy (e.g. Appointments) */
+    body.auth :is(#mainbody, #oc-mainbody) > font:is([size="4"], [size="5"], [size="6"]) {
+      display: block;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    /* DataTables pager (Referrals) uses Bootstrap's blue */
+    body.auth .page-item.active .page-link {
+      color: #fff;
+      background-color: var(--huhs-crimson);
+      border-color: var(--huhs-crimson);
+    }
+
+    body.auth .page-link {
+      color: var(--huhs-crimson);
+    }
+
+    /* Layout rows the portal renders with empty columns */
+    body.auth .options.row:not(:has(> [class*="col-"] *)) {
+      display: none;
     }
 
     body.auth .alert {
@@ -706,7 +816,7 @@
       transform: translateY(-1px);
     }
 
-    body.auth #quicklinks + .mt-5 {
+    body.auth :is(#quicklinks, #home-nav-alerts) + .mt-5 {
       padding: 24px clamp(22px, 3vw, 34px);
       background: #fff;
       border: 1px solid var(--huhs-border);
@@ -714,9 +824,36 @@
       box-shadow: var(--huhs-shadow);
     }
 
-    body.auth #quicklinks + .mt-5 hr {
+    body.auth :is(#quicklinks, #home-nav-alerts) + .mt-5 hr {
       margin: 22px 0;
       border-color: var(--huhs-border);
+    }
+
+    /* The welcome copy carries inline font sizes up to 200%; even them out
+       so emphasis comes from weight, not from size jumps. */
+    body.auth :is(#quicklinks, #home-nav-alerts) + .mt-5 {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    body.auth :is(#quicklinks, #home-nav-alerts) + .mt-5 :is(p, li, span, font, b, strong, div) {
+      font-size: inherit !important;
+    }
+
+    body.auth :is(#quicklinks, #home-nav-alerts) + .mt-5 p[style*="font-size"]:first-of-type {
+      margin-bottom: 20px;
+      font-size: 1.5rem !important;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    body.auth :is(#quicklinks, #home-nav-alerts) + .mt-5 p {
+      margin-bottom: 14px;
+    }
+
+    body.auth :is(#quicklinks, #home-nav-alerts) + .mt-5 small {
+      color: var(--huhs-muted);
+      font-size: 0.75rem;
     }
 
     /* Profile */
@@ -781,7 +918,7 @@
       box-shadow: var(--huhs-shadow);
     }
 
-    body.auth #mainbody > .options.row:empty {
+    body.auth :is(#mainbody, #oc-mainbody) > .options.row:empty {
       color: var(--huhs-muted);
     }
 
@@ -825,11 +962,16 @@
       box-shadow: var(--huhs-shadow);
     }
 
+    /* Portal renders an empty container until a file is attached */
+    body.auth .uploadContainer:empty {
+      display: none;
+    }
+
     body.auth .uploadContainer .form-group {
       margin-bottom: 0;
     }
 
-    body.auth #mainbody .card.mt-4 + .card.mt-4 {
+    body.auth :is(#mainbody, #oc-mainbody) .card.mt-4 + .card.mt-4 {
       margin-top: 14px !important;
     }
 
@@ -843,7 +985,19 @@
       box-shadow: var(--huhs-shadow);
     }
 
+    /* DataTables sets nowrap on cells, which pushes the Referrals table
+       past the viewport at 1024px; let long diagnoses wrap instead. */
+    body.auth table.pncGrid :is(th, td) {
+      white-space: normal;
+    }
+
     /* Immunizations */
+    body.auth:has(#immunDetails) :is(#mainbody, #oc-mainbody) h3 {
+      color: var(--huhs-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
     body.auth #immunDetails {
       inline-size: 1rem;
       block-size: 1rem;
@@ -885,7 +1039,7 @@
       background: #fff;
     }
 
-    body.auth #mainbody {
+    body.auth :is(#mainbody, #oc-mainbody) {
       padding: 0;
       background: #fff;
     }
@@ -893,7 +1047,7 @@
     body.auth .card,
     body.auth .table,
     body.auth .pncGrid,
-    body.auth #quicklinks + .mt-5 {
+    body.auth :is(#quicklinks, #home-nav-alerts) + .mt-5 {
       box-shadow: none;
     }
   }
